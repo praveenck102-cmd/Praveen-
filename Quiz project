@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>OOPS QUIZ</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    text-align: center;
+}
+.container {
+    background: white;
+    padding: 20px;
+    margin: 100px auto;
+    width: 320px;
+    border-radius: 10px;
+}
+button {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 100%;
+}
+</style>
+
+</head>
+<body>
+
+<div id="login" class="container">
+    <h2>🧠 OOP Quiz</h2>
+    <input type="text" id="name" placeholder="Enter Name">
+    <button onclick="start()">Start Quiz</button>
+</div>
+
+<div id="quiz" class="container" style="display:none;">
+    <h3 id="question"></h3>
+    <button onclick="answer(0)" id="opt0"></button>
+    <button onclick="answer(1)" id="opt1"></button>
+    <button onclick="answer(2)" id="opt2"></button>
+    <button onclick="answer(3)" id="opt3"></button>
+</div>
+
+<script>
+let questions = [
+
+{
+question: "What is a pointer?",
+options: [
+"A variable that stores address",
+"A loop structure",
+"A data type",
+"A function"
+],
+answer: 0
+},
+
+{
+question: "What is polymorphism?",
+options: [
+"Using multiple variables",
+"One function with many forms",
+"Only one class",
+"Loop concept"
+],
+answer: 1
+},
+
+{
+question: "What is inheritance?",
+options: [
+"Copying data",
+"Deriving new class from existing class",
+"Deleting class",
+"Creating variables"
+],
+answer: 1
+},
+
+{
+question: "What is Object Oriented Programming?",
+options: [
+"Programming using objects and classes",
+"Only using functions",
+"Only loops",
+"Only variables"
+],
+answer: 0
+}
+
+];
+
+let i = 0, score = 0;
+
+function start() {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("quiz").style.display = "block";
+    loadQuestion();
+}
+
+function loadQuestion() {
+    let q = questions[i];
+    document.getElementById("question").innerText = q.question;
+
+    for (let j = 0; j < 4; j++) {
+        document.getElementById("opt" + j).innerText = q.options[j];
+    }
+}
+
+function answer(choice) {
+    if (choice == questions[i].answer) {
+        score++;
+    }
+
+    i++;
+
+    if (i < questions.length) {
+        loadQuestion();
+    } else {
+        document.body.innerHTML =
+            "<h2>🎉 Your Score: " + score + "/" + questions.length + "</h2>";
+    }
+}
+</script>
+
+</body>
+</html>
